@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordPress Project Estimator | Darshan Patel</title>
+<meta name="description" content="Estimate hours and cost for a WordPress website: pages, custom theme, WooCommerce, plugins, SEO. Built by Darshan Patel, WordPress developer.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#16172b;--mut:#666a8a;--acc:#5b3df5;--line:#e3e5f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 70px}h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.3rem)}.lead{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+input[type=number],select{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.chk input{accent-color:var(--acc);width:18px;height:18px}
+.total{position:sticky;top:16px}.big{font-size:2.2rem;font-weight:800;color:var(--acc)}.mut{color:var(--mut);font-size:.9rem}
+ul{padding-left:18px;margin:10px 0}a{color:var(--acc)}.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:600;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>WordPress Project Estimator</h1><p class="lead">Pick your scope and hourly rate to get a rough effort and cost range. Hours are typical planning numbers, not a quote.</p>
+<div class="grid"><div class="card" id="form">
+<div class="row"><label>Hourly rate (your currency)</label><input id="rate" type="number" min="1" value="25"></div>
+<div class="row"><label>Number of unique pages</label><input id="pages" type="number" min="1" value="5"></div>
+<div class="row"><label>Design source</label><select id="design"><option value="1">Figma / XD provided</option><option value="1.5">Design needed</option></select></div>
+<div class="row"><label>Theme approach</label><select id="theme"><option value="0.7">Customize existing theme</option><option value="1">Custom theme from scratch</option></select></div>
+<div id="opts"></div></div>
+<div class="card total"><div class="mut">Estimated effort</div><div class="big" id="hrs">0 h</div><div class="mut">Estimated cost</div><div class="big" id="cost">0</div>
+<div class="mut" id="range"></div><ul id="sum"></ul>
+<a class="btn" href="https://itsdarshanpatel.com/contact/">Discuss this project</a>
+<p class="mut">By <a href="https://itsdarshanpatel.com">Darshan Patel</a>, WordPress developer.</p></div></div></div>
+<script>
+const OPTS=[["WooCommerce store (catalog, cart, checkout)",30],["Custom post types and custom fields",8],["Custom plugin or admin tool",16],["Contact and lead forms with email routing",4],["Multilingual setup",10],["Blog with filters and search",6],["On-page SEO and schema markup",8],["Speed optimization (90+ PageSpeed target)",8],["Headless setup (React front end + REST API)",40],["Accessibility pass (WCAG basics)",6]];
+const o=document.getElementById("opts");OPTS.forEach(([n,h],i)=>{o.insertAdjacentHTML("beforeend",'<label class="chk"><input type="checkbox" data-h="'+h+'" data-n="'+n+'"><span>'+n+' <span class="mut">(~'+h+' h)</span></span></label>')});
+function calc(){const g=id=>+document.getElementById(id).value||0;
+const base=8+g("pages")*2.5;let extra=0;const s=[];s.push("Base setup and "+g("pages")+" pages: "+Math.round(base)+" h");
+document.querySelectorAll("#opts input:checked").forEach(c=>{extra+=+c.dataset.h;s.push(c.dataset.n+": "+c.dataset.h+" h")});
+const h=(base+extra)*g("design")*g("theme"),rate=g("rate");
+document.getElementById("hrs").textContent=Math.round(h)+" h";document.getElementById("cost").textContent=Math.round(h*rate).toLocaleString();
+document.getElementById("range").textContent="Realistic range: "+Math.round(h*.85*rate).toLocaleString()+" to "+Math.round(h*1.25*rate).toLocaleString();
+document.getElementById("sum").innerHTML=s.map(x=>"<li>"+x+"</li>").join("")}
+document.getElementById("form").addEventListener("input",calc);calc();
+</script></body></html>
